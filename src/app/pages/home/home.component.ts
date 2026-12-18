@@ -1,8 +1,5 @@
-import { afterNextRender, Component, DestroyRef, ElementRef, inject } from '@angular/core';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Component, inject } from '@angular/core';
 import { SITE } from '../../core/content';
-import { MotionPrefs } from '../../core/motion-prefs';
 import { SeoService } from '../../core/seo';
 import { ContactComponent } from '../../sections/contact.component';
 import { DnaComponent } from '../../sections/dna.component';
@@ -39,40 +36,9 @@ import { WorkComponent } from '../../sections/work.component';
   `,
 })
 export class HomeComponent {
-  private readonly host = inject(ElementRef<HTMLElement>);
-  private readonly motion = inject(MotionPrefs);
   private readonly seo = inject(SeoService);
-  private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
     this.seo.apply({ title: SITE.title, description: SITE.description, path: '/' });
-
-    afterNextRender(() => {
-      if (this.motion.reduced() || window.matchMedia('(max-width: 800px)').matches) {
-        return;
-      }
-      gsap.registerPlugin(ScrollTrigger);
-      const context = gsap.context(() => {
-        gsap.utils.toArray<HTMLElement>('.year-figure').forEach((year) => {
-          gsap.fromTo(
-            year,
-            { y: 20 },
-            {
-              y: -28,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: year,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-              },
-            },
-          );
-        });
-      }, this.host.nativeElement);
-
-      void document.fonts?.ready.then(() => ScrollTrigger.refresh());
-      this.destroyRef.onDestroy(() => context.revert());
-    });
   }
 }

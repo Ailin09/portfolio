@@ -28,9 +28,9 @@ export const NAV: readonly NavItem[] = [
 export const SITE = {
   name: 'Ailín Rutchle',
   domain: 'https://ailin-rutchle.vercel.app',
-  title: 'Ailín Rutchle — Digital Disruption',
+  title: 'Ailín Rutchle — Senior Frontend Engineer',
   description:
-    'Portafolio de Ailín Rutchle. Senior Frontend Engineer. Aplicaciones enterprise con Angular, Signals y TypeScript.',
+    'Senior Frontend Engineer. Aplicaciones enterprise con Angular, React y TypeScript. Argentina · Remoto.',
   email: 'rutchleailin@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ailin-rutchle/',
   github: 'https://github.com/Ailin09',
@@ -217,7 +217,7 @@ export const PROJECTS: readonly Project[] = [
     title: 'REVAI',
     category: 'Desarrollo frontend',
     technologies: ['React', 'Redux', 'Docker'],
-    summary: 'Frontend del producto durante ese período.',
+    summary: 'Componentes, features nuevas y migración a microfrontends.',
     composition: 'dense',
     marks: [{ src: '/images/REVAI.jfif', alt: 'Logotipo de REVAI' }],
     shots: [],
@@ -258,7 +258,7 @@ export const EMPLOYERS: readonly Employer[] = [
     roles: [
       {
         period: '2024–2026',
-        title: 'Senior Frontend Engineer',
+        title: 'Tech Lead Frontend',
         points: [
           'Definición de arquitectura frontend y stack tecnológico.',
           'Desarrollo de aplicaciones empresariales con Angular 18.',
@@ -375,6 +375,8 @@ export const PROFILE = {
       body: 'Me interesa crear soluciones mantenibles, trabajar en colaboración con equipos multidisciplinarios y aportar tanto a la calidad del código como a la evolución de los productos.',
     },
   ],
+  human:
+    'Campeona metropolitana de tango salón y profesora. El mismo cuidado de ritmo y de pareja lo llevo al trabajo en equipo.',
 } as const;
 
 export const STACK: readonly StackGroup[] = [
@@ -401,7 +403,7 @@ export const STACK: readonly StackGroup[] = [
   {
     index: '05',
     title: 'Herramientas',
-    items: ['Git', 'GitLab', 'Docker', 'Figma', 'Monday'],
+    items: ['Git', 'GitLab', 'Docker'],
   },
 ];
 

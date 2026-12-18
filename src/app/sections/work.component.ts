@@ -42,6 +42,12 @@ import { MotionPrefs } from '../core/motion-prefs';
             </span>
             <span class="plate-body">
               <h3 class="plate-title">{{ project.title }}</h3>
+              <span class="plate-summary">{{ project.summary }}</span>
+              <span class="plate-tech">
+                @for (tech of project.technologies.slice(0, 3); track tech) {
+                  <span>{{ tech }}</span>
+                }
+              </span>
             </span>
           </a>
         }

@@ -8,13 +8,20 @@
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 @import '@fontsource/ibm-plex-mono/latin-ext-400.css';
 @import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+@import '@fontsource/schibsted-grotesk/latin-600.css';
+@import '@fontsource/schibsted-grotesk/latin-ext-600.css';
+@import '@fontsource/schibsted-grotesk/latin-600-italic.css';
+@import '@fontsource/schibsted-grotesk/latin-ext-600-italic.css';
+@import '@fontsource/schibsted-grotesk/latin-700.css';
+@import '@fontsource/schibsted-grotesk/latin-ext-700.css';
 
 :root {
   --ink: #101010;
   --paper: #f5f3ed;
   --signal: #ff4b25;
-  --noise: #858585;
+  --noise: #a3a3a3;
   --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+  --font-serif: 'Schibsted Grotesk', 'Arial Narrow', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --rail: 11.25rem;
   --pad: clamp(1.1rem, 2.5vw, 2.4rem);
@@ -66,6 +73,16 @@ h3,
 ul,
 ol {
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+.signature,
+.year-figure,
+.plate-title,
+.profile-years {
+  font-family: var(--font-serif);
 }
 
 button,
@@ -284,7 +301,7 @@ a {
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding: 4.6rem var(--pad) var(--pad);
-  overflow: hidden;
+  overflow: visible;
 }
 
 @media (min-width: 960px) {
@@ -385,14 +402,14 @@ a {
   max-width: 100%;
   font-size: clamp(2.15rem, 6.4vw, 6.15rem);
   font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.055em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .line {
   display: block;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .line-inner {
@@ -402,6 +419,19 @@ a {
 
 .period {
   color: var(--signal);
+}
+
+.entry-role {
+  position: relative;
+  z-index: 1;
+  max-width: 28rem;
+  margin: 1.5rem 0 0;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  text-transform: none;
 }
 
 .descriptor {
@@ -610,8 +640,16 @@ a {
 .plate-summary {
   display: block;
   max-width: 36rem;
-  margin-top: 0.7rem;
+  margin-top: 0.85rem;
   font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+.plate-tech {
+  margin-top: 0.85rem;
 }
 
 .plate-body {
@@ -655,6 +693,13 @@ a {
   margin-left: auto;
   max-width: 9ch;
   text-align: right;
+}
+
+.plate--monument .plate-summary,
+.plate--monument .plate-tech {
+  margin-left: auto;
+  text-align: right;
+  justify-content: flex-end;
 }
 
 .plate--invert {
@@ -952,6 +997,17 @@ a {
   line-height: 1.35;
 }
 
+.profile-human {
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
 .profile-close {
   margin-top: 1.6rem;
   padding-top: 0.85rem;
@@ -1129,7 +1185,10 @@ a {
 }
 
 .year-figure {
-  font-size: clamp(3.2rem, 8vw, 6.4rem);
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.06em;
@@ -1193,10 +1252,6 @@ a {
     align-items: baseline;
     gap: 1.2rem;
     padding-left: 0;
-  }
-
-  .timeline li:nth-child(even) .year-figure {
-    margin-left: 6vw;
   }
 
   .role-detail {

@@ -39,6 +39,8 @@ import { PROFILE } from '../core/content';
           </ol>
         </div>
 
+        <p class="profile-human">{{ profile.human }}</p>
+
         <footer class="profile-close">
           <p>The interface is the <em>experience.</em></p>
           <div class="profile-track" aria-hidden="true"><span></span></div>
