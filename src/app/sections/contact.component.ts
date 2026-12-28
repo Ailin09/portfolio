@@ -17,7 +17,7 @@ import { CONTACT } from '../core/content';
             [href]="channel.href"
             [attr.target]="channel.external ? '_blank' : null"
             [attr.rel]="channel.external ? 'noopener noreferrer' : null"
-            [attr.download]="channel.download ? '' : null"
+            [attr.download]="channel.download ? (channel.fileName ?? '') : null"
           >
             <span class="ch-label">{{ channel.label }}</span>
             <span class="ch-value">{{ channel.value }}</span>

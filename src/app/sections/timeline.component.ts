@@ -18,7 +18,7 @@ interface TimelineRow {
       <header class="section-head">
         <p class="section-index">04 / Trayectoria</p>
         <h2 id="timeline-title">Empresas y roles</h2>
-        <p class="section-note">Los cambios de puesto dentro de Innevo Chile forman una sola trayectoria.</p>
+        <p class="section-note">Seguros, salud, logística y plataformas transaccionales.</p>
       </header>
 
       <ol>

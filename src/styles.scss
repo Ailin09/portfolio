@@ -1610,7 +1610,7 @@ a {
 }
 
 .contact h2 {
-  max-width: 10ch;
+  max-width: 100%;
   font-size: clamp(3.2rem, 9vw, 7.6rem);
 }
 
@@ -1653,6 +1653,16 @@ a {
 
 .contact :focus-visible {
   outline-color: var(--ink);
+}
+
+@media (max-width: 959px) {
+  .contact {
+    padding-top: 4.75rem;
+  }
+
+  .contact h2 {
+    font-size: clamp(1.9rem, 9.4vw, 3.4rem);
+  }
 }
 
 .case {

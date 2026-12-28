@@ -56,10 +56,15 @@ const WALL_ORDER = [
   'Standalone components',
   'GitLab',
   'Microservicios',
+  'APIs REST',
+  'Qwik',
+  'Node.js',
   'Firebase',
   'MongoDB',
   'Oracle',
   'MySQL',
+  'Figma',
+  'Jira',
 ];
 
 function buildWall(): StackBlock[] {

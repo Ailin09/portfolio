@@ -28,13 +28,14 @@ export const NAV: readonly NavItem[] = [
 export const SITE = {
   name: 'Ailín Rutchle',
   domain: 'https://ailin-rutchle.vercel.app',
-  title: 'Ailín Rutchle — Senior Frontend Engineer',
+  title: 'Ailín Rutchle — Frontend Developer',
   description:
-    'Senior Frontend Engineer. Aplicaciones enterprise con Angular, React y TypeScript. Argentina · Remoto.',
+    'Frontend Developer. Aplicaciones enterprise con Angular, React y TypeScript. Argentina · Remoto LATAM.',
   email: 'rutchleailin@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ailin-rutchle/',
   github: 'https://github.com/Ailin09',
   cv: '/cv/ailin-rutchle.pdf',
+  cvFileName: 'Ailin-Rutchle-CV.pdf',
 } as const;
 
 /**
@@ -112,6 +113,7 @@ export interface ContactChannel {
   href: string;
   external?: boolean;
   download?: boolean;
+  fileName?: string;
 }
 
 export const PROJECTS: readonly Project[] = [
@@ -119,21 +121,30 @@ export const PROJECTS: readonly Project[] = [
     slug: 'reale-mini-flotas',
     index: '01',
     title: 'Reale Mini Flotas',
-    category: 'Desarrollo de producto / Frontend',
-    technologies: ['Angular 18', 'Angular Material', 'Signals', 'Arquitectura standalone'],
-    summary: 'Plataforma de gestión de flotas.',
+    category: 'Seguros / Frontend',
+    technologies: ['Angular 18', 'Signals', 'Angular Material'],
+    summary: 'Gestión de flotas, con consultas compartidas con Cotizador y estado en Signals.',
     composition: 'monument',
     marks: [{ src: '/images/reale.png', alt: 'Logotipo de Reale' }],
     shots: [],
     facts: [
       {
         label: 'Frontend',
-        value: 'Angular 18, Angular Material, Signals y arquitectura standalone.',
+        value: 'Angular 18, Signals y Angular Material.',
+      },
+      {
+        label: 'Producto',
+        value:
+          'Consultas y reportería compartidas con Cotizador, con filtros por estado, fecha, tipo y otros criterios.',
+      },
+      {
+        label: 'Estado',
+        value:
+          'Propuesta e implementación de MiniFlotas con Angular 18 y Signals, modernizando la gestión de estado respecto de Cotizador en Angular 12.',
       },
       {
         label: 'Contexto',
-        value:
-          'Desarrollo enterprise en Innevo Chile. La arquitectura se definió con Angular 18, Signals y Angular Material.',
+        value: 'Desarrollo frontend en Innevo Chile, para el sector seguros.',
       },
     ],
   },
@@ -141,18 +152,31 @@ export const PROJECTS: readonly Project[] = [
     slug: 'surticket',
     index: '02',
     title: 'SurTicket',
-    category: 'Desarrollo web',
-    technologies: ['Angular 16', 'Bootstrap'],
-    summary: 'Sitio web para presentar servicios y facilitar el contacto comercial.',
+    category: 'Plataforma transaccional',
+    technologies: ['Angular 16', 'PWA', 'Mercado Pago'],
+    summary: 'Venta de entradas web y mobile, con pagos, gestión y validación de códigos QR.',
     composition: 'invert',
     marks: [{ src: '/images/surticket.svg', alt: 'Logotipo de SurTicket' }],
     shots: [],
     facts: [
-      { label: 'Frontend', value: 'Angular 16 y Bootstrap.' },
+      { label: 'Frontend', value: 'Angular 16 y Progressive Web Apps.' },
+      {
+        label: 'Producto',
+        value:
+          'Funcionalidades administrativas, gestión de entradas y lectura y validación de códigos QR desde dispositivos móviles.',
+      },
+      {
+        label: 'Pagos',
+        value: 'Integración de Mercado Pago para el procesamiento de pagos.',
+      },
+      {
+        label: 'Producción',
+        value:
+          'Ajuste de cálculos y reglas de redondeo por descuentos y cargos porcentuales, para mantener consistencia con Mercado Pago.',
+      },
       {
         label: 'Contexto',
-        value:
-          'El rol de Lead Frontend en Innevo Chile incluyó aplicaciones web con Angular 16 y Bootstrap.',
+        value: 'Desarrollo y mantenimiento en Innevo Chile, junto a backend y diseño.',
       },
     ],
   },
@@ -162,7 +186,7 @@ export const PROJECTS: readonly Project[] = [
     title: 'Innevo',
     category: 'Experiencia web',
     technologies: ['Qwik', 'Tailwind CSS'],
-    summary: 'Landing page corporativa, con foco en interfaz, estructura y rendimiento.',
+    summary: 'Sitio institucional, con foco en interfaz, estructura y rendimiento.',
     composition: 'crop',
     marks: [{ src: '/images/Innevoo.png', alt: 'Logotipo de Innevo' }],
     shots: [],
@@ -170,7 +194,7 @@ export const PROJECTS: readonly Project[] = [
       { label: 'Frontend', value: 'Qwik y Tailwind CSS.' },
       {
         label: 'Enfoque',
-        value: 'Interfaz, estructura de la página y rendimiento.',
+        value: 'Página institucional de Innevo: interfaz, estructura y rendimiento.',
       },
     ],
   },
@@ -178,9 +202,9 @@ export const PROJECTS: readonly Project[] = [
     slug: 'reale-denuncio',
     index: '04',
     title: 'Reale Denuncio',
-    category: 'Desarrollo frontend',
+    category: 'Seguros / Frontend',
     technologies: ['Angular 18', 'PrimeNG'],
-    summary: 'Aplicación empresarial de denuncias digitales.',
+    summary: 'Aplicación del sector seguros para denuncias digitales.',
     composition: 'rail',
     marks: [{ src: '/images/reale.png', alt: 'Logotipo de Reale' }],
     shots: [],
@@ -188,8 +212,7 @@ export const PROJECTS: readonly Project[] = [
       { label: 'Frontend', value: 'Angular 18 y PrimeNG.' },
       {
         label: 'Contexto',
-        value:
-          'Trabajo de frontend enterprise en Innevo Chile, en aplicaciones del rubro seguros.',
+        value: 'Desarrollo frontend en Innevo Chile, en una aplicación del sector seguros.',
       },
     ],
   },
@@ -197,17 +220,27 @@ export const PROJECTS: readonly Project[] = [
     slug: 'reale-cotizador',
     index: '05',
     title: 'Reale Cotizador',
-    category: 'Desarrollo frontend',
-    technologies: ['Angular 12', 'Bootstrap'],
-    summary: 'Aplicación web de cotización.',
+    category: 'Seguros / Frontend',
+    technologies: ['Angular 12', 'APIs REST'],
+    summary: 'Cotización de seguros: simulaciones, propuestas y emisión de pólizas.',
     composition: 'split',
     marks: [{ src: '/images/reale.png', alt: 'Logotipo de Reale' }],
     shots: [],
     facts: [
-      { label: 'Frontend', value: 'Angular 12 y Bootstrap.' },
+      { label: 'Frontend', value: 'Angular 12 e integración con APIs REST.' },
+      {
+        label: 'Producto',
+        value:
+          'Formularios multipaso para cotización, con simulaciones, generación de propuestas y emisión de pólizas.',
+      },
+      {
+        label: 'Consultas',
+        value:
+          'Búsquedas y reportería unificadas con MiniFlotas, para mantener consistencia entre ambas aplicaciones.',
+      },
       {
         label: 'Contexto',
-        value: 'Desarrollo frontend en Innevo Chile, dentro de las aplicaciones del rubro seguros.',
+        value: 'Desarrollo frontend en Innevo Chile, dentro de las aplicaciones del sector seguros.',
       },
     ],
   },
@@ -215,32 +248,77 @@ export const PROJECTS: readonly Project[] = [
     slug: 'revai',
     index: '06',
     title: 'REVAI',
-    category: 'Desarrollo frontend',
+    category: 'Salud / Full Stack',
     technologies: ['React', 'Redux', 'Docker'],
-    summary: 'Componentes, features nuevas y migración a microfrontends.',
+    summary: 'Gestión clínica para Clínica Saldívar: historias, estudios, turnos y seguimiento.',
     composition: 'dense',
     marks: [{ src: '/images/REVAI.jfif', alt: 'Logotipo de REVAI' }],
     shots: [],
     facts: [
       {
         label: 'Rol',
-        value: 'Full Stack Developer en REVAI, de diciembre de 2021 a julio de 2022. Metodología SCRUM.',
+        value: 'Full Stack Developer en REVAI, de diciembre de 2021 a julio de 2022.',
       },
       {
         label: 'Producto',
-        value: 'Componentes de interfaz, corrección de bugs y desarrollo de features nuevas.',
+        value:
+          'Plataforma de gestión clínica para Clínica Saldívar: historias clínicas, estudios médicos, turnos y seguimiento de pacientes.',
       },
       {
         label: 'Arquitectura',
-        value: 'Migración de la aplicación a microfrontends. React y Redux en el frontend.',
-      },
-      {
-        label: 'Entornos',
-        value: 'Docker para desarrollo y producción.',
+        value: 'Integración de frontend con backend y evolución hacia microfrontends. React y Redux.',
       },
       {
         label: 'Datos',
-        value: 'En el mismo rol: backend de microservicios, MySQL y MongoDB.',
+        value: 'Docker, MySQL y MongoDB.',
+      },
+    ],
+  },
+  {
+    slug: 'follow-hub',
+    index: '07',
+    title: 'Follow Hub',
+    category: 'Logística / Frontend',
+    technologies: ['React', 'Redux', 'Material UI'],
+    summary: 'Seguimiento de encomiendas y viajes para una empresa de transporte.',
+    composition: 'crop',
+    marks: [{ src: '/images/Follow.png', alt: 'Logotipo de Follow Hub' }],
+    shots: [],
+    facts: [
+      {
+        label: 'Rol',
+        value: 'Frontend Developer freelance, de enero a junio de 2022.',
+      },
+      {
+        label: 'Producto',
+        value:
+          'Interfaces para consulta y seguimiento de encomiendas, viajes y gestión de información logística.',
+      },
+      {
+        label: 'Frontend',
+        value: 'React, Redux y Material UI. Componentes reutilizables y colaboración de diseño en Figma.',
+      },
+    ],
+  },
+  {
+    slug: 'shall-not-pass',
+    index: '08',
+    title: 'Shall Not Pass',
+    category: 'Producto / Frontend',
+    technologies: ['Qwik', 'Google Ads'],
+    summary: 'Generador de contraseñas, con integración de publicidad.',
+    composition: 'rail',
+    marks: [],
+    shots: [],
+    facts: [
+      { label: 'Frontend', value: 'Qwik.' },
+      {
+        label: 'Producto',
+        value: 'Aplicación generadora de contraseñas, con integración de publicidad mediante Google Ads.',
+      },
+      {
+        label: 'Contexto',
+        value: 'Proyecto desarrollado durante el período en Innevo Chile.',
       },
     ],
   },
@@ -254,44 +332,33 @@ export const EMPLOYERS: readonly Employer[] = [
   {
     id: 'innevo',
     name: 'Innevo Chile',
-    period: '2022 a 2026',
+    period: 'Septiembre 2022 a junio 2026',
     roles: [
       {
-        period: '2024–2026',
-        title: 'Tech Lead Frontend',
+        period: 'Septiembre 2022 a junio 2026',
+        title: 'Frontend Developer',
         points: [
-          'Definición de arquitectura frontend y stack tecnológico.',
-          'Desarrollo de aplicaciones empresariales con Angular 18.',
-          'Uso de Angular Signals y Angular Material.',
-          'Liderazgo técnico, revisión de código y estándares.',
-          'Mentoría y workshops sobre Angular Signals e inyección moderna.',
-          'Colaboración con UX/UI y equipos técnicos.',
-          'Soporte transversal a proyectos de la software factory.',
+          'Reale Cotizador y MiniFlotas: formularios multipaso para cotización, simulaciones, propuestas y emisión de pólizas.',
+          'Integración con servicios backend en las distintas etapas del flujo de cotización.',
+          'Consultas y reportería compartidas entre Cotizador y MiniFlotas, con filtros por estado, fecha, tipo y otros criterios.',
+          'MiniFlotas con Angular 18 y Signals, modernizando la gestión de estado respecto de Cotizador en Angular 12.',
+          'SurTicket: plataforma de venta de entradas web y mobile con Angular 16 y PWA.',
+          'Gestión de entradas, lectura y validación de códigos QR, e integración de Mercado Pago.',
+          'Ajuste de cálculos y redondeo de importes para mantener consistencia con Mercado Pago.',
+          'Decisiones técnicas, code reviews y mejoras de mantenibilidad.',
+          'Otros proyectos: Reale Denuncio, Shall Not Pass e Innevo Corporate Website.',
         ],
-        technologies: ['Angular 18', 'Signals', 'Angular Material', 'NgRx', 'TypeScript', 'GitLab'],
-      },
-      {
-        period: '2023–2024',
-        title: 'Agile Facilitator / Lead Frontend',
-        points: [
-          'Liderazgo de desarrollo web y mobile con Angular 16.',
-          'Implementación de funcionalidades y resolución de incidentes en producción.',
-          'Gestión de estado global con NgRx.',
-          'Integración de Firebase para almacenamiento de imágenes.',
-          'Facilitación de Planning, Daily, Retrospective y Refinement.',
+        technologies: [
+          'Angular 12',
+          'Angular 16',
+          'Angular 18',
+          'Signals',
+          'NgRx',
+          'RxJS',
+          'TypeScript',
+          'PWA',
+          'GitLab',
         ],
-        technologies: ['Angular 16', 'NgRx', 'Bootstrap', 'Firebase', 'GitLab'],
-      },
-      {
-        period: '2022–2023',
-        title: 'Full Stack Developer',
-        points: [
-          'Desarrollo de aplicaciones web con Angular y TypeScript.',
-          'Integración con backend basado en microservicios.',
-          'Trabajo con MongoDB y Oracle.',
-          'Desarrollo colaborativo bajo metodologías ágiles.',
-        ],
-        technologies: ['Angular', 'TypeScript', 'MongoDB', 'Oracle', 'Microservicios'],
       },
     ],
   },
@@ -304,46 +371,45 @@ export const EMPLOYERS: readonly Employer[] = [
         period: 'Diciembre 2021 a julio 2022',
         title: 'Full Stack Developer',
         points: [
-          'Desarrollo y mejora de componentes frontend.',
-          'Migración hacia una arquitectura de microfrontends.',
-          'Trabajo con backend orientado a microservicios.',
-          'Configuración de entornos con Docker.',
-          'Administración de bases de datos MySQL y MongoDB.',
+          'Plataforma de gestión clínica para Clínica Saldívar, orientada a centralizar información y procesos de atención.',
+          'Funcionalidades para historias clínicas, estudios médicos, turnos y seguimiento de pacientes.',
+          'Integración de componentes frontend con servicios backend.',
+          'Participación en la evolución de una arquitectura basada en microfrontends.',
         ],
-        technologies: ['React', 'Redux', 'Docker', 'MySQL', 'MongoDB'],
+        technologies: ['React', 'JavaScript', 'Redux', 'Docker', 'MySQL', 'MongoDB'],
       },
     ],
   },
   {
     id: 'follow-hub',
-    name: 'Follow Hub Digital Logístico',
-    period: 'Enero a mayo 2022',
+    name: 'Follow Hub',
+    period: 'Enero a junio 2022',
     roles: [
       {
-        period: 'Enero a mayo 2022',
-        title: 'Frontend Developer',
+        period: 'Enero a junio 2022',
+        title: 'Frontend Developer (Freelance)',
         points: [
-          'Diseño de estructura web y componentes reutilizables.',
-          'Implementación de interfaces con Material UI.',
-          'Colaboración con diseño mediante Figma.',
-          'Coordinación de tareas mediante Monday.',
+          'Solución web para una empresa de transporte, orientada al seguimiento de encomiendas y viajes.',
+          'Interfaces para consulta y seguimiento de encomiendas.',
+          'Seguimiento de viajes y gestión de información logística.',
+          'Componentes frontend reutilizables, con colaboración de diseño en Figma.',
         ],
-        technologies: ['React', 'Redux', 'Material UI', 'Figma', 'Monday'],
+        technologies: ['React', 'Redux', 'Material UI', 'Figma'],
       },
     ],
   },
   {
     id: 'henry',
-    name: 'Henry Bootcamp',
+    name: 'Henry',
     period: 'Septiembre a diciembre 2021',
     roles: [
       {
         period: 'Septiembre a diciembre 2021',
-        title: 'Full-Stack Teaching Assistant',
+        title: 'Full Stack Teaching Assistant',
         points: [
-          'Mentoría a estudiantes de desarrollo Full Stack.',
-          'Soporte en resolución de ejercicios y pair programming.',
-          'Colaboración en la mejora de procesos académicos.',
+          'Acompañamiento técnico a estudiantes durante su formación Full Stack.',
+          'Resolución de ejercicios y sesiones de pair programming.',
+          'Apoyo en procesos de aprendizaje y desarrollo.',
         ],
         technologies: [],
       },
@@ -352,7 +418,7 @@ export const EMPLOYERS: readonly Employer[] = [
 ];
 
 export const PROFILE = {
-  kicker: 'Aplicaciones / Productos digitales',
+  kicker: 'Seguros / Salud / Logística / Productos transaccionales',
   years: '05',
   yearsLabel: 'Años de experiencia',
   notes: [
@@ -360,19 +426,19 @@ export const PROFILE = {
       index: '01',
       label: 'Enfoque',
       title: 'Construir.',
-      body: 'Aplicaciones web, principalmente con Angular y también con React.',
+      body: 'Aplicaciones web enterprise con Angular, React y TypeScript.',
     },
     {
       index: '02',
       label: 'Experiencia',
       title: 'Resolver.',
-      body: 'He trabajado en proyectos empresariales participando en decisiones de arquitectura, desarrollo de componentes reutilizables, gestión de estado e integración con backend.',
+      body: 'Funcionalidades complejas, integración con APIs REST, gestión de estado y modernización de aplicaciones. Angular 12, 16 y 18, Signals, NgRx y RxJS.',
     },
     {
       index: '03',
       label: 'Filosofía',
       title: 'Pensar en el producto.',
-      body: 'Me interesa crear soluciones mantenibles, trabajar en colaboración con equipos multidisciplinarios y aportar tanto a la calidad del código como a la evolución de los productos.',
+      body: 'Desarrollo hands-on, decisiones técnicas, code reviews y resolución de incidencias en producción, con foco en productos digitales mantenibles.',
     },
   ],
   human:
@@ -383,12 +449,20 @@ export const STACK: readonly StackGroup[] = [
   {
     index: '01',
     title: 'Frontend',
-    items: ['Angular', 'React', 'TypeScript', 'JavaScript'],
+    items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'Qwik'],
   },
   {
     index: '02',
     title: 'Arquitectura y estado',
-    items: ['Angular Signals', 'RxJS', 'NgRx', 'Redux', 'Standalone components', 'Microfrontends'],
+    items: [
+      'Angular Signals',
+      'RxJS',
+      'NgRx',
+      'Redux',
+      'Standalone components',
+      'Microfrontends',
+      'APIs REST',
+    ],
   },
   {
     index: '03',
@@ -398,12 +472,12 @@ export const STACK: readonly StackGroup[] = [
   {
     index: '04',
     title: 'Backend y datos',
-    items: ['Microservicios', 'Firebase', 'MongoDB', 'Oracle', 'MySQL'],
+    items: ['Node.js', 'Microservicios', 'Firebase', 'MongoDB', 'Oracle', 'MySQL'],
   },
   {
     index: '05',
     title: 'Herramientas',
-    items: ['Git', 'GitLab', 'Docker'],
+    items: ['Git', 'GitLab', 'Docker', 'Figma', 'Jira'],
   },
 ];
 
@@ -448,6 +522,19 @@ export const OTHER_STUDIES: readonly Study[] = [
     title: 'Técnica Superior en Mecánica Aeronáutica',
     place: 'Fuerza Aérea Argentina',
     period: '2009–2011',
+  },
+];
+
+export const LANGUAGES: readonly Study[] = [
+  {
+    title: 'Español',
+    place: 'Nativo',
+    period: 'Nativo',
+  },
+  {
+    title: 'Inglés',
+    place: 'EF SET Certificate',
+    period: 'B1',
   },
 ];
 
@@ -580,5 +667,6 @@ export const CONTACT: readonly ContactChannel[] = [
     value: 'PDF',
     href: SITE.cv,
     download: true,
+    fileName: SITE.cvFileName,
   },
 ];

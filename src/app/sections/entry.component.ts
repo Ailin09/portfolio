@@ -25,17 +25,17 @@ import { MotionPrefs } from '../core/motion-prefs';
           </figure>
         }
         <h1>
-          <span class="line"><span class="line-inner">Desarrollo</span></span>
-          <span class="line"><span class="line-inner">experiencias</span></span>
-          <span class="line"><span class="line-inner">digitales<span class="period">.</span></span></span>
+          <span class="line"><span class="line-inner">Aplicaciones</span></span>
+          <span class="line"><span class="line-inner">web</span></span>
+          <span class="line"><span class="line-inner">enterprise<span class="period">.</span></span></span>
         </h1>
-        <p class="entry-role">Senior Frontend Engineer · Angular · React · TypeScript</p>
+        <p class="entry-role">Frontend Developer · Angular · React · TypeScript</p>
       </div>
 
       <footer class="entry-foot">
         <p>
           <span class="meta-k">Base</span>
-          <span class="meta-v">Argentina · Remoto</span>
+          <span class="meta-v">Argentina · Remoto LATAM</span>
         </p>
         <p>
           <span class="meta-k">Estado</span>

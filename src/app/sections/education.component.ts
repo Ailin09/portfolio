@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { OTHER_STUDIES, TECH_STUDIES } from '../core/content';
+import { LANGUAGES, OTHER_STUDIES, TECH_STUDIES } from '../core/content';
 
 @Component({
   selector: 'app-education',
@@ -39,10 +39,26 @@ import { OTHER_STUDIES, TECH_STUDIES } from '../core/content';
           }
         </ol>
       </div>
+
+      <div class="study-base">
+        <h3 class="other-studies-title">Idiomas</h3>
+        <ol class="studies studies--other">
+          @for (language of languages; track language.title) {
+            <li>
+              <p class="study-period">{{ language.period }}</p>
+              <div>
+                <h3>{{ language.title }}</h3>
+                <p class="study-place">{{ language.place }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
     </section>
   `,
 })
 export class EducationComponent {
   protected readonly techStudies = TECH_STUDIES;
   protected readonly otherStudies = OTHER_STUDIES;
+  protected readonly languages = LANGUAGES;
 }
